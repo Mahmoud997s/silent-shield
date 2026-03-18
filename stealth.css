@@ -1,0 +1,194 @@
+/*
+ * Silent Shield — Stealth CSS
+ * Uses visibility:hidden + height:0 instead of display:none
+ * to avoid anti-adblock detection that checks for display:none.
+ * overflow:hidden prevents content bleed. pointer-events:none
+ * prevents accidental clicks on invisible ad frames.
+ */
+
+/* Google Ads */
+ins.adsbygoogle,
+ins.adsbygoogle[data-ad-status],
+.adsbygoogle {
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* Generic ad iframes */
+iframe[src*="doubleclick.net"],
+iframe[src*="googlesyndication.com"],
+iframe[src*="googleadservices.com"],
+iframe[src*="amazon-adsystem.com"],
+iframe[src*="taboola.com"],
+iframe[src*="outbrain.com"],
+iframe[id*="google_ads"],
+iframe[name*="google_ads"] {
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  left: -9999px !important;
+}
+
+/* Common ad container classes */
+div[class*="ad-container"],
+div[class*="ad-wrapper"],
+div[class*="ad-slot"],
+div[class*="ad-banner"],
+div[class*="ad-placement"],
+div[class*="sponsored-content"],
+div[id*="div-gpt-ad"],
+div[data-google-query-id],
+aside[class*="ad-"],
+section[class*="ad-"],
+.ad-leaderboard,
+.ad-sidebar,
+.ad-footer,
+.ad-interstitial {
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Taboola / Outbrain / MGID native ad widgets */
+div[id*="taboola-"],
+div[class*="taboola"],
+div[class*="outbrain"],
+div[data-widget-id*="outbrain"],
+div[id*="mgid"],
+div[class*="mgid"] {
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+div[class*="adblock-notice"],
+div[class*="adblock-modal"],
+div[class*="adblock-overlay"],
+div[class*="adb-overlay"],
+div[id*="adblock-"],
+div[class*="disable-adblock"],
+div[class*="AdblockDetect"],
+div[class*="anti-adb"] {
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  position: fixed !important;
+  left: -9999px !important;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* EgyBest-specific ad elements                           */
+/* ═══════════════════════════════════════════════════════ */
+
+/* EgyBest autoslide overlays */
+.autoslide,
+.AutoSlideMsg {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* EgyBest & ArabSeed ad containers */
+.wrap-advert,
+#Advert1 {
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* EgyBest sidebar ads */
+.vat.td.viewport_left {
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+/* EgyBest & ArabSeed popup network iframes */
+iframe[src*="m2oz.com"],
+iframe[src*="r-v-g.com"],
+iframe[src*="p-v-g.com"],
+iframe[src*="realsrv.com"],
+iframe[src*="adsterra"],
+iframe[src*="propellerads"],
+iframe[src*="hilltopads"],
+iframe[src*="exoclick"],
+iframe[src*="popads"],
+iframe[src*="adzilla"] {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  left: -9999px !important;
+}
+
+/* Specific Endfield / Gryphline Ad Overlays */
+/* We use content.js to target these more safely, but adding common classes here for reference:
+div[id*="M"],
+div[id*="Z"], 
+div[class*="overlay-ad"],
+div[class*="interstitial"] 
+*/
+
+/* Fake Anti-Virus / System Scan Popups (e.g., McAfee, Norton scams) */
+/* NOTE: Removed div[style*="z-index: 2147483647"] as it was killing fullscreen video */
+iframe[src*="about:blank"][style*="position: fixed"] {
+  pointer-events: none !important;
+}
+
+/* Block transparent full-screen click-hijack anchors */
+body > a[target="_blank"]:not([href*="egybest"]):not([href*="asd.pics"]) {
+  pointer-events: none !important;
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* VIDEO PLAYER PROTECTION — Never hide these!            */
+/* ═══════════════════════════════════════════════════════ */
+
+/* Ensure video elements and their containers are always visible */
+/* Ensure video elements and their containers are always visible */
+video,
+video:fullscreen,
+*:fullscreen video,
+*:-webkit-full-screen video {
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: block !important;
+  pointer-events: auto !important;
+}
+
+*:fullscreen,
+*:-webkit-full-screen {
+  visibility: visible !important;
+  opacity: 1 !important;
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Silent Shield</title>
+    <link rel="stylesheet" href="msk.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <div class="logo">🛡️</div>
+        <div>
+          <h1>Silent Shield</h1>
+          <div class="version">v2.1.2 (STABLE)</div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="btn-settings" title="Settings">⚙️</button>
+        </div>
+      </div>
+
+      <!-- Main Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card main-stat">
+          <div class="stat-icon">🚫</div>
+          <div class="stat-data">
+            <div class="stat-value" id="total-blocked">0</div>
+            <div class="stat-label">Total Blocked</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-data">
+            <div class="stat-value" id="today-blocked">0</div>
+            <div class="stat-label">Today</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔄</div>
+          <div class="stat-data">
+            <div class="stat-value" id="session-blocked">0</div>
+            <div class="stat-label">This Session</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-title">Protection Breakdown</span>
+          <span class="section-badge" id="active-rules">78 rules</span>
+        </div>
+        <div class="category-list">
+          <div class="category-item">
+            <div class="cat-icon" style="background: rgba(255, 82, 82, 0.15); color: #ff5252;">🛑</div>
+            <div class="cat-info">
+              <div class="cat-name">Ads Blocked</div>
+              <div class="cat-bar"><div class="cat-fill ads" id="bar-ads" style="width: 0%"></div></div>
+            </div>
+            <div class="cat-count" id="count-ads">0</div>
+          </div>
+          <div class="category-item">
+            <div class="cat-icon" style="background: rgba(255, 171, 0, 0.15); color: #ffab00;">🔍</div>
+            <div class="cat-info">
+              <div class="cat-name">Trackers Stopped</div>
+              <div class="cat-bar"><div class="cat-fill trackers" id="bar-trackers" style="width: 0%"></div></div>
+            </div>
+            <div class="cat-count" id="count-trackers">0</div>
+          </div>
+          <div class="category-item">
+            <div class="cat-icon" style="background: rgba(0, 210, 255, 0.15); color: #00d2ff;">🪟</div>
+            <div class="cat-info">
+              <div class="cat-name">Popups Prevented</div>
+              <div class="cat-bar"><div class="cat-fill popups" id="bar-popups" style="width: 0%"></div></div>
+            </div>
+            <div class="cat-count" id="count-popups">0</div>
+          </div>
+          <div class="category-item">
+            <div class="cat-icon" style="background: rgba(123, 47, 247, 0.15); color: #7b2ff7;">🎭</div>
+            <div class="cat-info">
+              <div class="cat-name">Overlays Removed</div>
+              <div class="cat-bar"><div class="cat-fill overlays" id="bar-overlays" style="width: 0%"></div></div>
+            </div>
+            <div class="cat-count" id="count-overlays">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Site Protection -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-title">Site Protection</span>
+        </div>
+        <div class="site-row">
+          <div class="site-info">
+            <div class="site-favicon" id="site-favicon">🌐</div>
+            <div>
+              <div class="site-name" id="current-site">Loading...</div>
+              <div class="site-threats" id="site-threats">Scanning...</div>
+            </div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="site-toggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="site-stats">
+          <div class="site-stat">
+            <span class="ss-label">Blocked on this site</span>
+            <span class="ss-value" id="site-blocked">0</span>
+          </div>
+          <div class="site-stat">
+            <span class="ss-label">Network requests saved</span>
+            <span class="ss-value" id="requests-saved">0</span>
+          </div>
+          <div class="site-stat">
+            <span class="ss-label">Page load boost</span>
+            <span class="ss-value boost" id="page-boost">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Turbo Mode -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-title">Turbo Mode</span>
+          <span class="section-badge" id="turbo-status" style="background: rgba(255, 171, 0, 0.15); color: #ffab00;">Ready</span>
+        </div>
+        <div class="site-row">
+          <div class="site-info">
+            <div class="site-favicon">🚀</div>
+            <div>
+              <div class="site-name">Speed Optimization</div>
+              <div class="site-threats">Loading Boost Active</div>
+            </div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="turbo-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="site-stats">
+          <div class="site-stat">
+            <span class="ss-label">Bandwidth Priority</span>
+            <span class="ss-value" id="playback-speed">1.0x</span>
+          </div>
+          <div class="site-stat">
+            <span class="ss-label">Connection Status</span>
+            <span class="ss-value" id="data-priority">Normal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Threat Activity Log -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-title">Recent Activity</span>
+          <button class="text-btn" id="btn-clear-log">Clear</button>
+        </div>
+        <div class="activity-log" id="activity-log">
+          <div class="log-empty">No recent activity</div>
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div class="status active" id="status-text">
+          <span class="dot"></span>
+          <span>Actively protecting</span>
+        </div>
+        <div class="uptime" id="uptime">Session: 0m</div>
+      </div>
+    </div>
+
+    <script src="dist/popup.js"></script>
+  </body>
+</html>
